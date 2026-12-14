@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>FireFlow 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #fff;
+      --text: #1c2230;
+      --muted: #505867;
+      --rule: #d8dde5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #12151b;
+        --text: #f1f2f5;
+        --muted: #b4bcc8;
+        --rule: #363d4a;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.75 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 5vw, 3rem);
+    }
+    header {
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    h1, h2 {
+      margin: 0;
+      line-height: 1.35;
+    }
+    h1 { font-size: clamp(1.85rem, 6vw, 2.5rem); }
+    h2 { font-size: 1.2rem; }
+    section { margin-top: 1.75rem; }
+    p, ul { margin: 0.55rem 0 0; }
+    ul { padding-inline-start: 1.3em; }
+    li + li { margin-top: 0.5rem; }
+    .date { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FireFlow 隐私政策</h1>
+      <p class="date">生效日期 <time datetime="2026-12-12">2026 年 12 月 12 日</time></p>
+    </header>
+
+    <section>
+      <h2>本机存储</h2>
+      <p>FireFlow 在 iPhone 上保存你录入的收入、开支、持仓与交易、自定义资产、分类、备注，以及主币种和首页指标设置，用于显示账本和计算汇总。证券搜索使用随 App 附带的代码目录，在本机完成。</p>
+      <p>账本数据库和汇率缓存保存在 App 的本机存储中。行情、分红公告和股本变动等查询结果也可缓存在本机。主题、外观模式和 App 图标保存在设备上。为迁移旧版账本，设备可能保留旧数据库副本。系统本机日志用于诊断账本迁移和分红匹配问题。</p>
+    </section>
+
+    <section>
+      <h2>iCloud 同步</h2>
+      <p>登录 iCloud 后，账本同步默认开启。FireFlow 通过 Apple 的 CloudKit 将收入、持仓与交易、自定义资产、分类、开支、主币种和首页指标保存到你的 iCloud 私有数据库。兼容旧账本时，保存的临时价格和历史分红记录也会随账本同步。账本内容使用 CloudKit 的加密字段，记录标识和修改时间等信息用于合并更新。App 在本机保存 iCloud 用户记录标识的摘要，用于识别账号切换，并借助 Apple 的后台通知处理同步更新。</p>
+      <p>你可在「我的 → 数据 → iCloud 同步」关闭同步或立即同步。关闭同步会保留设备和 iCloud 中已有的数据。退出 iCloud 后，本机账本仍可使用。切换 iCloud 账号并启用同步时，App 会合并本机账本和新账号的账本。开启同步时，你对账本记录的编辑和删除也会同步。</p>
+    </section>
+
+    <section>
+      <h2>行情、公告与汇率查询</h2>
+      <p>FireFlow 通过 HTTPS 向 caijiapi.icekarl.com 请求市场数据。不同查询使用以下信息。</p>
+      <ul>
+        <li>行情与净值查询发送证券代码、类别，以及适用的基金交易场所。</li>
+        <li>分红、公告和股本变动查询发送证券代码、类别、历史查询起始日期，以及已有的公告版本标记（如有）。部分基金会补查历史分红，发送基金代码、类别和起始日期。</li>
+        <li>最新汇率查询直接读取服务提供的报价。历史汇率查询发送需补齐的币种代码和日期区间。区间根据实收年份和本机已有的汇率缓存计算。</li>
+      </ul>
+      <p>请求的历史起始日期可能根据持仓快照或交易日期计算。查询参数不含账本金额、持有份额、备注、账号或设备标识。与服务建立连接时，服务可接收到请求来源的 IP 地址等网络连接信息。</p>
+    </section>
+
+    <section>
+      <h2>App Store 购买与条款链接</h2>
+      <p>商品信息、购买、恢复购买和订阅管理由 Apple 的 App Store 处理。FireFlow 在设备上读取经 StoreKit 验证的交易与订阅状态，用于确定你的完整版是否有效。</p>
+      <p>点击购买页的条款链接时，系统打开 Apple 的用户协议或托管在 GitHub Pages 上的本隐私政策。打开网页会发起访问对应站点的网络请求。</p>
+    </section>
+
+    <section>
+      <h2>联系我们</h2>
+      <p>如对本政策或数据处理有疑问，请联系 FireFlow 开发者 <a href="mailto:karlliu.ice@gmail.com">karlliu.ice@gmail.com</a>。</p>
+    </section>
+  </main>
+</body>
+</html>
